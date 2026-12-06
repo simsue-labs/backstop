@@ -1,0 +1,27 @@
+{
+  "name": "backstop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tail cover for Solana perps, priced and settled by pm-AMM pools on Solana devnet.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "desk": "node scripts/desk.cjs status"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.0",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.0",
+    "@solana/web3.js": "^1.98.0",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^6.3.6",
+    "vitest": "^2.1.9"
+  }
+}

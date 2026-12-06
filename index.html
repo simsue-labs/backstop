@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Backstop — tail cover for Solana perps</title>
+    <meta
+      name="description"
+      content="Backstop prices and buys binary tail cover for Solana perpetual positions. Cover markets are pm-AMM pools on Solana devnet, settled on-chain."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <header class="top">
+      <a class="brand" href="#">
+        <span class="brand-mark">◤</span>
+        <span class="brand-name">BACKSTOP</span>
+        <span class="brand-sub">cover desk</span>
+      </a>
+      <nav class="top-nav">
+        <a href="#desk">Position</a>
+        <a href="#cover">Cover</a>
+        <a href="#book">Book</a>
+        <a href="#settle">Settlement</a>
+      </nav>
+      <div class="wallet" id="wallet">
+        <span class="chip chip-devnet">devnet</span>
+        <button class="wallet-btn" id="wallet-btn" type="button">
+          <span class="dot" id="wallet-dot"></span>
+          <span id="wallet-label">connecting…</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>A floor under<br /><em>your leverage.</em></h1>
+          <p class="lede">
+            Backstop prices and buys binary tail cover for Solana perp positions. Every quote comes
+            from a live <strong>pm-AMM</strong> pool; every fill settles on Solana devnet.
+          </p>
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-panel-head">
+            <span>desk status</span>
+            <span class="pulse" id="desk-pulse"></span>
+          </div>
+          <div class="hero-panel-body" id="desk-status">
+            <div class="skeleton">reading the shelf…</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="boards" id="desk">
+        <div class="board">
+          <div class="board-head">
+            <h2><span class="num">01</span> Your position</h2>
+            <div class="seg" id="asset-seg">
+              <button type="button" data-asset="SOL" class="on">SOL</button>
+              <button type="button" data-asset="BTC">BTC</button>
+            </div>
+          </div>
+
+          <div class="form">
+            <div class="field-row">
+              <label class="field">
+                <span>Side</span>
+                <div class="seg small" id="side-seg">
+                  <button type="button" data-side="long" class="on">Long</button>
+                  <button type="button" data-side="short">Short</button>
+                </div>
+              </label>
+              <label class="field">
+                <span>Entry price <em id="entry-hint"></em></span>
+                <input id="entry" type="number" step="0.01" inputmode="decimal" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Notional (USD)</span>
+                <input id="notional" type="number" step="100" inputmode="decimal" value="2000" />
+              </label>
+              <label class="field">
+                <span>Collateral (USD)</span>
+                <input id="collateral" type="number" step="10" inputmode="decimal" value="200" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Leverage <b id="lev-out">10.0×</b></span>
+              <input id="leverage" type="range" min="1.5" max="25" step="0.5" value="10" />
+              <div class="scale"><span>1.5×</span><span>10×</span><span>25×</span></div>
+            </label>
+
+            <label class="field">
+              <span>Maintenance margin</span>
+              <select id="mmr">
+                <option value="0.02">2.0% — Drift / Jupiter style</option>
+                <option value="0.025">2.5% — conservative</option>
+                <option value="0.05">5.0% — thin market</option>
+              </select>
+            </label>
+
+            <div class="presets">
+              <span class="presets-label">try</span>
+              <button type="button" data-preset="degen">10× degen</button>
+              <button type="button" data-preset="swing">5× swing</button>
+              <button type="button" data-preset="short">3× short</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="board verdict" id="verdict">
+          <div class="skeleton">computing…</div>
+        </div>
+      </section>
+
+      <section class="board wide" id="cover">
+        <div class="board-head">
+          <h2><span class="num">02</span> Cover ticket</h2>
+          <div class="expiry-seg seg small" id="expiry-seg"></div>
+        </div>
+        <div class="cover-grid">
+          <div id="ticket"></div>
+          <div id="ladder"></div>
+        </div>
+      </section>
+
+      <section class="board wide" id="payoff">
+        <div class="board-head">
+          <h2><span class="num">03</span> Payoff at settlement</h2>
+          <div class="chart-legend">
+            <span class="lg lg-unhedged">unhedged</span>
+            <span class="lg lg-hedged">with cover</span>
+          </div>
+        </div>
+        <canvas id="chart" height="300"></canvas>
+        <p class="footnote" id="chart-note"></p>
+      </section>
+
+      <section class="board wide" id="book">
+        <div class="board-head">
+          <h2><span class="num">04</span> Cover book</h2>
+          <button class="ghost" id="book-refresh" type="button">refresh</button>
+        </div>
+        <div id="book-body"></div>
+      </section>
+
+      <section class="board wide" id="settle">
+        <div class="board-head">
+          <h2><span class="num">05</span> Settlement</h2>
+          <span class="muted">how a cover becomes cash</span>
+        </div>
+        <div id="settle-body"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <strong>Backstop</strong> · devnet build · cover markets are pm-AMM pools on Solana. Not
+        insurance, not financial advice, no real funds.
+      </div>
+      <div class="foot-links">
+        <a href="https://predict-pm-amm.dev" target="_blank" rel="noreferrer">pm-AMM</a>
+        <a href="demo.mp4" target="_blank" rel="noreferrer">demo video</a>
+        <a href="https://github.com/simsue-labs/backstop" target="_blank" rel="noreferrer">source</a>
+        <a
+          href="https://solscan.io/account/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet"
+          target="_blank"
+          rel="noreferrer"
+          >program</a
+        >
+      </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

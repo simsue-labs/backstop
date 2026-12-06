@@ -1,0 +1,11 @@
+{
+  "note": "Deeper cover shelf (500 mUSDC seed each). seedBps = model-fair YES probability at creation (12d realised vol, zero drift).",
+  "markets": [
+    { "asset": "SOL", "strike": 42, "expiryTs": 1797724800, "label": "SOL < $42.00 - Dec 20", "seedBps": 273, "liquidity": 500 },
+    { "asset": "BTC", "strike": 42000, "expiryTs": 1797724800, "label": "BTC < $42,000 - Dec 20", "seedBps": 3360, "liquidity": 500 },
+    { "asset": "BTC", "strike": 38000, "expiryTs": 1797724800, "label": "BTC < $38,000 - Dec 20", "seedBps": 1631, "liquidity": 500 },
+    { "asset": "BTC", "strike": 32000, "expiryTs": 1797724800, "label": "BTC < $32,000 - Dec 20", "seedBps": 261, "liquidity": 500 },
+    { "asset": "SOL", "strike": 56, "expiryTs": 1797120000, "label": "SOL < $56.00 - Dec 13", "seedBps": 2935, "liquidity": 500 },
+    { "asset": "BTC", "strike": 42000, "expiryTs": 1797120000, "label": "BTC < $42,000 - Dec 13", "seedBps": 2746, "liquidity": 500 }
+  ]
+}

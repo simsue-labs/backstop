@@ -1,0 +1,11 @@
+node_modules/
+dist/
+# devnet keypairs — never commit
+*-wallet.json
+lp*.json
+builder-wallet.json
+.env
+*.log
+.DS_Store
+__pycache__/
+.tmp/
