@@ -32,7 +32,7 @@ the binary outcome that pays off in that state of the world.
 | --- | --- | --- |
 | 1. Position | entry, notional, collateral, leverage → **liquidation price** for isolated margin | `src/core/risk.ts` |
 | 2. Risk read | **P(liquidated by settlement)**, loss at liquidation, and the cover that matches | Monte Carlo GBM + closed form |
-| 3. Shelf | live binary markets (SOL, BTC strikes) with price, TVL and model-vs-pool edge | batched pm-AMM account reads |
+| 3. Shelf | live binary markets (SOL, BTC strikes) with price, depth and model-vs-pool edge | batched pm-AMM account reads |
 | 4. Ticket | exact fill: tokens, average price, 2% AMM fee, price impact, premium | pm-AMM curve reproduced in `src/core/quote.ts` |
 | 5. Fill | one tap → a signed `swap` on Solana devnet, linked on Solscan | `@pm-amm/sdk`, burner wallet |
 | 6. Book | live mark, P&L, resolution state, one-tap `claimWinnings` | on-chain balances + pool state |
