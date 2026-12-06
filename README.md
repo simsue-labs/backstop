@@ -66,18 +66,20 @@ pm-AMM faucet, and trades in one tap.
 
 ## 4. The cover shelf (devnet)
 
-Eight live markets, seeded at model-fair value by the desk, all resolvable by the desk key:
+Ten live markets — eight downside strikes for longs, two upside strikes for shorts — seeded at model-fair value by the desk and resolvable by the desk key:
 
-| Market | Strike | Settles (UTC) | PDA |
-| --- | --- | --- | --- |
-| SOL < $56 | 56 | 2026-12-20 00:00 | `41b7UDyz…tJJT` |
-| SOL < $50 | 50 | 2026-12-20 00:00 | `EKk91nS5…Wz2o` |
-| SOL < $42 | 42 | 2026-12-20 00:00 | `FJFGxNSe…NARx` |
-| BTC < $42,000 | 42000 | 2026-12-20 00:00 | `F8VvSW8a…AJfx` |
-| BTC < $38,000 | 38000 | 2026-12-20 00:00 | `CZLpTfPb…51yu` |
-| BTC < $32,000 | 32000 | 2026-12-20 00:00 | `A8Qod5of…8Drz` |
-| SOL < $56 (weekly) | 56 | 2026-12-13 00:00 | `2wkRAiaB…fadT` |
-| BTC < $42,000 (weekly) | 42000 | 2026-12-13 00:00 | `37W27Gce…PHKy` |
+| Market | Strike | Settles (UTC) | Seed | PDA |
+| --- | --- | --- | --- | --- |
+| SOL < $56 | 56 | 2026-12-20 | 600 | `41b7UDyz…tJJT` |
+| SOL < $50 | 50 | 2026-12-20 | 600 | `EKk91nS5…Wz2o` |
+| SOL < $42 | 42 | 2026-12-20 | 500 | `FJFGxNSe…NARx` |
+| BTC < $42,000 | 42,000 | 2026-12-20 | 500 | `F8VvSW8a…AJfx` |
+| BTC < $38,000 | 38,000 | 2026-12-20 | 500 | `CZLpTfPb…51yu` |
+| BTC < $32,000 | 32,000 | 2026-12-20 | 500 | `A8Qod5of…8Drz` |
+| SOL < $56 | 56 | 2026-12-13 | 500 | `2wkRAiaB…fadT` |
+| BTC < $42,000 | 42,000 | 2026-12-13 | 500 | `37W27Gce…PHKy` |
+| SOL < $80 | 80 | 2026-12-20 | 1000 | `91mt97t7…rQB4` |
+| BTC < $60,000 | 60,000 | 2026-12-20 | 1000 | `FuNFPyLt…6i9L` |
 
 Full addresses and seed data: [`src/shelf.json`](src/shelf.json).
 

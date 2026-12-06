@@ -92,6 +92,13 @@ describe("swaps", () => {
     expect(costForTokens(m, "yes", 900_000_000_000)).toBeNull();
   });
 
+  it("quotes the NO side against the NO price, not the YES price", () => {
+    const m = fakeMarket(0.15, 500);
+    const cost = costForTokens(m, "no", 50_000_000)!;
+    expect(cost.avgPrice).toBeGreaterThan(0.85);
+    expect(cost.slippage).toBeGreaterThan(0);
+  });
+
   it("an exit before expiry is worth less than the premium paid", () => {
     const m = fakeMarket(0.35, 250);
     const cost = costForTokens(m, "yes", 100_000_000)!;

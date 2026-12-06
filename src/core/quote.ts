@@ -159,13 +159,15 @@ export function costForTokens(
     else lo = mid;
   }
   const q = quoteSwap(m, direction, hi);
+  // compare against the price of the side being bought, not the YES price
+  const spotSide = buy === "yes" ? s.price : 1 - s.price;
   return {
     direction,
     amountIn: hi,
     tokens: q.out,
     premium: hi / 1e6,
     avgPrice: q.out > 0 ? hi / q.out : 0,
-    slippage: s.price > 0 ? (hi / q.out - s.price) / s.price : 0,
+    slippage: spotSide > 0 ? (hi / q.out - spotSide) / spotSide : 0,
     feeUsdc: q.fee / 1e6,
   };
 }
