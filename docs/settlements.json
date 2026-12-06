@@ -1,0 +1,15 @@
+[
+  {
+    "market": "SOL < $100 - 30 min demo",
+    "pda": "5Vp6SbAy8pNoUoUtownSDWBr5dxHekV5d7dB6rdjdriD",
+    "strike": 100,
+    "settlementTs": 1796558668,
+    "print": 60.05,
+    "candleTs": 1796558640,
+    "source": "coinbase 60s candle close",
+    "outcome": "yes",
+    "signature": "3vBRyDmQaeTaz2NisLdY85jx6v1K32PNVGCVSps9q7Pw7GbzGkaod8F57ziqZBkG4jC7Pbqz6nQaXQ8jBnHdrNJD",
+    "resolvedBy": "CqfxEWueJ1iSjQvXUaULZpAgsMwxnidVt9yboZzmVZyM",
+    "resolvedAt": "2026-12-06T12:05:04.318Z"
+  }
+]

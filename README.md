@@ -108,6 +108,8 @@ snapshot as the last resort; the source and timestamp are always shown in the UI
 - **Real fills on devnet** (verified with `getTransaction`, no error):
   - cover: [160 YES on SOL<$56 for $62.25](https://solscan.io/tx/UGNPsPCfaF44ZyAVbQXGUit4ViV6NiXHHJ8mnRueCJ9pqHfo7z2DonKy33kNnVkLvXfyDPZqP8a924EhgyRqdUU?cluster=devnet)
   - lifecycle demo: [20 YES on SOL<$100 for $20.26](https://solscan.io/tx/37rqQKssw3NJ1TKSHBAyHMwbHh6XiJDhy4YCbHFEXYxBTUjKxk3BXgWpigVn67XJgddiQuWVfQnxsN6Y6by7TKEY?cluster=devnet)
+  - settlement: [SOL<$100 resolved YES on a $60.05 Coinbase print](https://solscan.io/tx/3vBRyDmQaeTaz2NisLdY85jx6v1K32PNVGCVSps9q7Pw7GbzGkaod8F57ziqZBkG4jC7Pbqz6nQaXQ8jBnHdrNJD?cluster=devnet)
+  - claim: [20 winning tokens redeemed for 20 mUSDC](https://solscan.io/tx/4HU2uczsVRGVMXmWmr63pEb2YTtcbzriNqmur2xEnBWCPdt7Hxss3qe9RaBCaHXB6iTH66vTWJ13ybx1a863A99u?cluster=devnet)
 
 | | |
 | --- | --- |
