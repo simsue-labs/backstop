@@ -119,6 +119,32 @@
       "seededUsdc": 200,
       "createdAt": "2026-12-06T11:34:30.431Z",
       "demo": true
+    },
+    {
+      "asset": "SOL",
+      "strike": 80,
+      "expiryTs": 1797724800,
+      "label": "SOL < $80.00 - Dec 20",
+      "pda": "91mt97t7QW66RYskjkqEHfsNmpVESDtJ55ssph9hrQB4",
+      "marketId": "3072730764772",
+      "yesMint": "J9niwUunPNpLoL2LhW3V6kNP1TCQUnFw6ccHT4Uijmxu",
+      "noMint": "528F9QGFVNLbEUUExCJCyV26fjTx2aUmjKMDjogc61xm",
+      "seedBps": 9500,
+      "seededUsdc": 1000,
+      "createdAt": "2026-12-06T12:19:08.306Z"
+    },
+    {
+      "asset": "BTC",
+      "strike": 60000,
+      "expiryTs": 1797724800,
+      "label": "BTC < $60,000 - Dec 20",
+      "pda": "FuNFPyLtDutBdKZpmgLbMzoxBLmWvv1duSHFSRub6i9L",
+      "marketId": "215038952258255",
+      "yesMint": "3M4aJcgodxSYk7NpcNg9VuGZ4LW6G69Zt4E6pP72oZzk",
+      "noMint": "dN5AtsDKCCxTSSMkMBpXbWG2ixF4U3mseGbZynmV8WJ",
+      "seedBps": 9500,
+      "seededUsdc": 1000,
+      "createdAt": "2026-12-06T12:19:09.723Z"
     }
   ]
 }

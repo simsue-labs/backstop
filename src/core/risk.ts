@@ -179,21 +179,23 @@ export interface CoverChoice {
 }
 
 /**
- * Pick the cover for a position: for a long we buy YES on a market struck at or
- * just above the liquidation level (pays when price ends below it); for a short
- * we buy NO on a market struck at or just below liquidation (pays when price
- * ends above it). Ties break toward the strike closest to liquidation.
+ * Pick the cover for a position: the lowest strike at or above the liquidation
+ * level, because that is the cheapest strike that still pays once the position
+ * is dead.
+ *
+ * A long buys YES on it (pays when price ends below the strike — just below
+ * liquidation). A short buys NO on it (pays when price ends at or above the
+ * strike — just above liquidation). When the shelf has no strike above
+ * liquidation, it falls back to the highest strike available and the coverage
+ * numbers show that it is no longer a tail cover.
  */
 export function pickCover(side: Side, liq: number, strikes: number[]): CoverChoice | null {
   if (!strikes.length) return null;
-  if (side === "long") {
-    const above = strikes.filter((s) => s >= liq).sort((a, b) => a - b);
-    const pick = above.length ? above[0] : [...strikes].sort((a, b) => b - a)[0];
-    return { strike: pick, buy: "yes", payoutSide: "below" };
-  }
-  const below = strikes.filter((s) => s <= liq).sort((a, b) => b - a);
-  const pick = below.length ? below[0] : [...strikes].sort((a, b) => a - b)[0];
-  return { strike: pick, buy: "no", payoutSide: "above" };
+  const above = strikes.filter((s) => s >= liq).sort((a, b) => a - b);
+  const pick = above.length ? above[0] : [...strikes].sort((a, b) => b - a)[0];
+  return side === "long"
+    ? { strike: pick, buy: "yes", payoutSide: "below" }
+    : { strike: pick, buy: "no", payoutSide: "above" };
 }
 
 /** Max loss the position can take at liquidation (before the maintenance haircut). */

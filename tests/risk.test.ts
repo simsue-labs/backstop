@@ -41,7 +41,13 @@ describe("cover selection", () => {
     expect(c).toEqual({ strike: 56, buy: "yes", payoutSide: "below" });
   });
 
-  it("buys NO on the strike at or below a short's liquidation level", () => {
+  it("buys NO on the lowest strike at or above a short's liquidation level", () => {
+    // short liquidates on the way up: cover just above that level, not far below it
+    const c = pickCover("short", 66, [42, 50, 56, 80]);
+    expect(c).toEqual({ strike: 80, buy: "no", payoutSide: "above" });
+  });
+
+  it("falls back to the highest strike when nothing sits above a short's liquidation", () => {
     const c = pickCover("short", 66, [42, 50, 56]);
     expect(c).toEqual({ strike: 56, buy: "no", payoutSide: "above" });
   });
