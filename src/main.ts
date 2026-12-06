@@ -84,6 +84,7 @@ interface BookEntry {
   premium: number;
   tx: string;
   ts: number;
+  claimed?: boolean;
 }
 
 const BOOK_KEY = "backstop-book-v1";
@@ -713,7 +714,8 @@ function renderBook(): void {
         if (ms.resolved) {
           const won = ms.winner === entry.buy;
           status = `<span class="pill ${won ? "win" : "lose"}">${won ? "won" : "lost"}</span>`;
-          if (won) action = `<button class="claim-btn" data-claim="${entry.pda}">claim</button>`;
+          if (won && !entry.claimed) action = `<button class="claim-btn" data-claim="${entry.pda}">claim</button>`;
+          else if (won && entry.claimed) action = `<span class="pill win">claimed</span>`;
         } else if (ms.expired) {
           status = `<span class="pill live">settling</span>`;
         }
@@ -869,6 +871,11 @@ async function doClaim(pda: string): Promise<void> {
   try {
     toast("claiming…");
     const sig = await claimWinnings(client, new PublicKey(pda));
+    const entry = state.book.find((e) => e.pda === pda);
+    if (entry) {
+      entry.claimed = true;
+      saveBook();
+    }
     toast(`Claimed · <a href="${solscanTx(sig)}" target="_blank" rel="noreferrer">solscan ↗</a>`, 9000);
     await refreshMarkets();
     await refreshBalances();
